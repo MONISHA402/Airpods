@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Section - Airnew</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    
+    <style>
+        /* ====== BASIC RESET ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+}
+
+/* ====== NAVBAR ====== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ====== LOGO ====== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.logo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+.logo h1 {
+  font-family: 'Pacifico', cursive;
+  color: #000;
+  font-size: 26px;
+}
+
+/* ====== NAV LINKS ====== */
+.nav-links {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  font-size: 17px;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #2979ff;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 0;
+  background-color: #2979ff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* ====== SEARCH BAR ====== */
+.search-box {
+  position: relative;
+}
+.search-box input {
+  padding: 8px 40px 8px 15px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  width: 250px;
+}
+.search-box i {
+  position: absolute;
+  right: 12px;
+  top: 9px;
+  color: #000;
+  font-size: 18px;
+}
+
+/* ====== USER ICONS ====== */
+/* --- User Actions (After Login) --- */
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-actions.hidden {
+    display: none;
+}
+
+.profile {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.user-actions .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3em;
+    color: var(--text-dark);
+}
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: 90px;
+  right: 40px;
+  width: 250px;
+  background: #2979ff;
+  border-radius: 10px;
+  display: none;
+  color: white;
+  padding: 10px 15px;
+}
+
+.dropdown h3 {
+  border-bottom: 1px solid white;
+  padding-bottom: 5px;
+}
+
+.dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+}
+
+.dropdown ul li:hover {
+  color: #000;
+  background: #fff;
+  border-radius: 5px;
+}
+
+/* Notification Box */
+.notification-box {
+  position: absolute;
+  top: 90px;
+  right: 90px;
+  width: 450px;
+  background:  #2979ff;
+  border-radius: 15px;
+  color: white;
+  padding: 20px;
+  display: none;
+}
+
+.notification-box h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.notification-box ul {
+  list-style-type: disc;
+  margin-left: 25px;
+}
+
+.notification-box li {
+  margin: 10px 0;
+}
+
+  .account-container {
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+.account-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 50px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 950px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .search-box input {
+    width: 200px;
+  }
+}
+  /* --- Main Layout (Flexbox) --- */
+.account-content {
+    display: flex;
+    gap: 40px;
+}
+
+/* --- Left Navigation (Sidebar) --- */
+.account-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+    width: 250px;/* Fixed width for the buttons column */
+}
+
+.nav-btn {
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px; /* Slight rounding for buttons */
+    text-align: left;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: white; /* Default text color for the buttons */
+    font-weight: 500;
+}
+
+.green-btn {
+    background-color: white;
+    color:black;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 2px solid black;
+}
+
+.black-btn {
+    background-color: #2953e6;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.black-btn.active {
+    /* Subtle border to keep the focus look, though it's already black */
+    border: 2px solid #555; 
+}
+
+/* --- Right Content (Password Manager Form) --- */
+.password-manager {
+    flex-grow: 1;
+    padding-top: 5px; /* Adjust alignment with the sidebar buttons */
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.forget-link {
+    position: absolute;
+    top: 5px; /* Adjusted to align with the form's layout */
+    right: 0;
+    font-size: 0.95rem;
+    color: #666;
+    text-decoration: none;
+}
+
+/* Update Button */
+.update-btn {
+    background-color:  #2953e6;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s;
+    margin-top: 10px; /* Space from the last input */
+}
+
+.update-btn:hover {
+    background-color: #2953e6;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .account-content {
+        flex-direction: column;
+    }
+    .account-nav {
+        width: 100%;
+    }
+    .nav-btn {
+        text-align: center;
+    }
+}
+/* Footer Styling */
+.footer {
+    background-color: #2953e6;
+    padding-top: 50px;
+    padding-bottom: 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between; /* Distributes space between sections */
+    flex-wrap: wrap; /* Allows sections to wrap on smaller screens */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+.footer-section {
+    flex-basis: 18%; /* Set a base width for columns */
+    min-width: 150px; /* Minimum width to prevent crushing */
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* Logo and Brand Styling */
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-basis: 25%; /* Give more space to the logo section */
+    min-width: 200px;
+}
+
+.logo-image {
+    width: 150px; /* Size of the circular image */
+    height: 150px;
+    border-radius: 50%;
+    /* Replace with your actual background image or use an <img> tag */
+        margin-bottom: 10px;
+    /* This text is just a placeholder for the image tag in the HTML */
+    font-size: 0; 
+}
+
+.brand-name {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* --- Global Styles for Footer --- */
+.footer {
+    /* The primary background color is a vibrant blue */
+    background-color: #2953e6; 
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Main Content Container --- */
+.footer-content {
+    /* Use flexbox to lay out the sections in a single row */
+    display: flex;
+    /* Space between the columns */
+    justify-content: space-between; 
+    max-width: 1400px; /* Adjust as necessary to match width in a full page view */
+    margin: 0 auto;
+    /* Top and bottom padding for the main section */
+    padding: 60px 80px 40px 80px; 
+}
+
+/* --- Section Styling --- */
+.footer-section {
+    line-height: 1.8;
+    /* Adjust flex-basis to control the relative width of each column */
+}
+
+/* --- 1. Logo/Image Area --- */
+.logo-area {
+    /* Since the image is on the left, this section only contains the image and the 'Airnew' text */
+    flex-basis: 200px; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-image {
+    /* Simulating the round image shown in the photo */
+    width: 160px; 
+    height: 160px;
+    border-radius: 50%;
+    /* Placeholder background color/gradient to mimic the glowing earbuds */
+    background: radial-gradient(circle, #5b92ff, #001f5c); 
+    margin-bottom: 5px;
+    /* Text inside is a placeholder, so we hide it */
+    font-size: 0; 
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Slight border for definition */
+}
+
+.brand-name {
+    font-size: 1.1em;
+    font-weight: bold;
+    /* Position the 'Airnew' text correctly below the image */
+    margin-left: 20px; 
+}
+
+/* --- Link Columns (2, 3, 4) --- */
+.links-col-1, .links-col-2, .links-col-3 {
+    flex-basis: 15%; /* Equal width for the link columns */
+}
+
+/* Headings (Customer service, Company, Our Information) */
+.footer-section h4 {
+    font-size: 1.1em;
+    font-weight: 500; /* Regular weight, slightly less bold than default h4 */
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section li {
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.footer-section a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* --- 5. Contact Information Area --- */
+.contact-info {
+    flex-basis: 25%; /* Wider basis for the contact info */
+    text-align: right;
+    font-size: 1em;
+    line-height: 2.2; /* Increased line height to match image spacing */
+}
+
+.contact-info p {
+    margin: 0;
+}
+
+/* --- Social Icons --- */
+.social-icons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: flex-end; /* Align icons to the right */
+    align-items: center;
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    margin-left: 10px;
+    color: #2953e6; /* Icon color is the background color */
+    background-color: #ffffff; /* Circle background is white */
+}
+
+/* Special styling for WhatsApp icon (it has a white border in the image) */
+.whatsapp-icon {
+    background: none; /* No background color for the circle */
+    border: 2px solid #ffffff; /* White border */
+    color: #ffffff; /* Icon itself is white */
+}
+
+.whatsapp-icon i {
+    color: #ffffff;
+    font-size: 18px;
+}
+
+/* --- Footer Bottom (Copyright) Bar --- */
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Use a slightly different background or a border to separate the copyright bar */
+    padding: 15px 80px;
+    font-size: 0.85em;
+    /* Simulate the subtle dividing line seen in the image */
+    border-top: 1px solid rgba(255, 255, 255, 0.15); 
+}
+
+.footer-bottom p {
+    margin: 0 5px;
+    padding: 0;
+}
+
+.footer-bottom a {
+    text-decoration: none;
+    font-weight: bold; /* Terms & Privacy are slightly bolder */
+}
+    </style>
+</head>
+<body>
+
+      <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="image/image 64.png" alt="Airnew Logo">
+      <h1>Airnew</h1>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blogs</a></li>
+      <li><a href="contact.html"class="active">Contact us</a></li>
+      <li><a href="about.html" >About us</a></li>
+    </ul>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search">
+      <i class="fa fa-search"></i>
+    </div>
+    <div class="user-actions " id="userActions">
+        <img src="image/Photo by Clem Onojeghuo.png " alt="User Profile" class="profile" id="profile">
+        <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+        <a href="buy.html" class="icon-btn"><i class="fas fa-shopping-cart"></i></a>
+        <a href="#" class="icon-btn" id="bell"><i class="fas fa-bell"></i></a>
+    </div>
+  </nav>
+  <!-- Profile Dropdown -->
+<div class="dropdown" id="profileDropdown">
+    <h3>My Accounts</h3>
+    <ul>
+        <a href="myacc.html" style="text-decoration: none;"><li>Personal Information</li></a>
+        <a href="orderconfirmation.html"  style="text-decoration: none;"><li>My order</li></a>
+        <a href="track.html"  style="text-decoration: none;"><li>Tracking order</li></a>
+        <a href="psw.html"  style="text-decoration: none;"><li>Password Manager</li></a>
+        <a href="logout.html"  style="text-decoration: none;"><li>Logout</li></a>
+    </ul>
+</div>
+<!-- NOTIFICATION BOX -->
+  <div class="notification-box" id="notificationBox">
+    <ul>
+      <li>🔥 Sale & Offer Notifications</li>
+      <li>🎧 Big Offer – Only 1 Day left with extra 30% OFF!</li>
+      <li>🔥 Hurry! Limited stock available.</li>
+    </ul>
+  </div>
+    <div class="account-container">
+        <h1 class="account-title">My Account</h1>
+        
+        <div class="account-content">
+            
+            <div class="account-nav">
+                <a href="myacc.html" style="text-decoration: none;"><button class="nav-btn green-btn">Personal Information</button></a>
+                <a href="invoice.html" style="text-decoration: none;"><button class="nav-btn green-btn">My Order</button></a>
+                <a href="psw.html" style="text-decoration: none;"><button class="nav-btn black-btn active">Password Manager</button></a>
+                <a href="logout.html" style="text-decoration: none;"><button class="nav-btn green-btn">Logout</button></a>
+            </div>
+            
+            <div class="password-manager">
+                
+                <div class="input-group">
+                    <label for="current-password">Password*</label>
+                    <input type="password" id="current-password" placeholder="Enter Password">
+                    <a href="#" class="forget-link">Forget Password</a>
+                </div>
+                
+                <div class="input-group">
+                    <label for="new-password">New Password*</label>
+                    <input type="password" id="new-password" placeholder="Enter Password">
+                </div>
+                
+                <div class="input-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <input type="password" id="confirm-password" placeholder="Enter Password">
+                </div>
+                
+                <button class="update-btn">Update Password</button>
+            </div>
+            
+        </div>
+    </div>
+
+
+    <!-- footer -->
+   <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section logo-area">
+                <div ><img src="image/image 64.png" class="logo-image"> </div>
+                <div class="brand-name">Airnew</div>
+            </div>
+
+            <div class="footer-section links-col-1">
+                <h4>Customer service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Checkup</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Return</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section links-col-2">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section links-col-3">
+                <h4>Our Information</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms & Condition</a></li>
+                    <li><a href="#">Customer Feed back</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact-info">
+                <p>Mobile: 123-456-789</p>
+                <p>Email: <a href="mailto:Email_Airnew@gmail.com">Email_Airnew@gmail.com</a></p>
+                <p>Address: 12, north city-001</p>
+                <div class="social-icons">
+                    <span class="social-icon whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </span>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 airnew. co. All rights rights reserved.</p>
+            <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+<script>
+    const profile = document.getElementById('profile');
+const dropdown = document.getElementById('profileDropdown');
+const bell = document.getElementById('bell');
+const notification = document.getElementById('notificationBox');
+
+// Toggle dropdown
+profile.addEventListener('click', () => {
+  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+  notification.style.display = 'none';
+});
+
+// Toggle notification box
+bell.addEventListener('click', () => {
+  notification.style.display = notification.style.display === 'block' ? 'none' : 'block';
+  dropdown.style.display = 'none';
+});
+
+// Hide both when clicking outside
+document.addEventListener('click', (e) => {
+  if (!profile.contains(e.target) && !dropdown.contains(e.target) &&
+      !bell.contains(e.target) && !notification.contains(e.target)) {
+    dropdown.style.display = 'none';
+    notification.style.display = 'none';
+  }
+});
+// this page code
+        // Simple JS for modal handling
+        const paymentModal = document.getElementById('paymentModal');
+        const gpayFormModal = document.getElementById('gpayFormModal');
+        let selectedMethod = null;
+
+        function openPaymentModal() {
+            paymentModal.classList.remove('hidden');
+        }
+
+        function closePaymentModal() {
+            paymentModal.classList.add('hidden');
+        }
+
+        function closeGPayModal() {
+             gpayFormModal.classList.add('hidden');
+        }
+
+        function selectPaymentMethod(method) {
+            selectedMethod = method;
+        }
+
+        function confirmPaymentMethod() {
+            closePaymentModal();
+            if (selectedMethod === 'google_pay') {
+                // Show the specific G-Pay form for input
+                gpayFormModal.classList.remove('hidden');
+            } else {
+                alert(`Proceeding with ${selectedMethod || 'other'} payment...`);
+            }
+        }
+    </script>
+</body>
+</html>

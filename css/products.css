@@ -1,0 +1,749 @@
+/* ====== BASIC RESET ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fff;
+}
+
+/* ====== NAVBAR ====== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ====== LOGO ====== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.logo img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+.logo h1 {
+  font-family: 'Pacifico', cursive;
+  color: #000;
+  font-size: 26px;
+}
+
+/* ====== NAV LINKS ====== */
+.nav-links {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  font-size: 17px;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: #2979ff;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  bottom: -5px;
+  left: 0;
+  background-color: #2979ff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* ====== SEARCH BAR ====== */
+.search-box {
+  position: relative;
+}
+.search-box input {
+  padding: 8px 40px 8px 15px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  width: 250px;
+}
+.search-box i {
+  position: absolute;
+  right: 12px;
+  top: 9px;
+  color: #000;
+  font-size: 18px;
+}
+
+/* ====== USER ICONS ====== */
+/* --- User Actions (After Login) --- */
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-actions.hidden {
+    display: none;
+}
+
+.profile {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.user-actions .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3em;
+    color: var(--text-dark);
+}
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: 90px;
+  right: 40px;
+  width: 250px;
+  background: #2979ff;
+  border-radius: 10px;
+  display: none;
+  color: white;
+  padding: 10px 15px;
+}
+
+.dropdown h3 {
+  border-bottom: 1px solid white;
+  padding-bottom: 5px;
+}
+
+.dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+}
+
+.dropdown ul li:hover {
+  color: #000;
+  background: #fff;
+  border-radius: 5px;
+}
+
+/* Notification Box */
+.notification-box {
+  position: absolute;
+  top: 90px;
+  right: 90px;
+  width: 450px;
+  background:  #2979ff;
+  border-radius: 15px;
+  color: white;
+  padding: 20px;
+  display: none;
+}
+
+.notification-box h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.notification-box ul {
+  list-style-type: disc;
+  margin-left: 25px;
+}
+
+.notification-box li {
+  margin: 10px 0;
+}
+
+  .account-container {
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+.account-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 50px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 950px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+  }
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .search-box input {
+    width: 200px;
+  }
+}
+
+/* --- Header Banner Images --- */
+.main-header {
+    display: flex;
+    max-width: 1400px; /* Adjust based on desired full width */
+    margin: 0 auto 30px auto; /* Center the header and add bottom margin */
+    border-bottom: 1px solid #e0e0e0; /* Separator line below banners */
+    padding-bottom: 20px;
+}
+
+.banner-image-left,
+.banner-image-right {
+    flex: 1; /* Each takes equal width */
+    overflow: hidden; /* Ensure images don't overflow their containers */
+}
+
+.banner-image-left img,
+.banner-image-right img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Specific styling for the right banner to match the image's layout */
+.banner-image-right {
+    padding-left: 20px; /* Space between the two banner images */
+}
+
+/* --- Main Product Listing Page Container --- */
+.product-listing-page {
+    max-width: 1400px; /* Same max-width as header for alignment */
+    margin: 0 auto;
+    padding: 0 20px; /* Horizontal padding for content */
+}
+
+/* --- Categories Section --- */
+.categories-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Filter Section --- */
+.filter-section {
+    margin-bottom: 30px;
+    background-color: #ffffff; /* White background for the filter section */
+    border: 1px solid #e0e0e0;
+    position: relative; /* For dropdown positioning */
+    z-index: 10; /* Ensure filter dropdown appears above products */
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    background-color: #f9f9f9; /* Slightly different background for header */
+}
+
+.filter-label {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.filter-arrow {
+    color: #666;
+    transition: transform 0.3s ease;
+}
+
+/* Filter Dropdown Content */
+.filter-dropdown {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+    background-color: #2953e6; /* Blue background as in Image 3 */
+    color: #ffffff;
+    border-top: 1px solid #4d7bff; /* Lighter blue border at top */
+    /* Initially hidden, toggled by JS */
+    opacity: 1; 
+    visibility: visible;
+    height: auto;
+    overflow: hidden;
+    transition: opacity 0.3s ease, height 0.3s ease, visibility 0.3s ease;
+}
+
+.filter-dropdown.hidden {
+    opacity: 0;
+    visibility: hidden;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.filter-group {
+    flex: 1; /* Distribute groups evenly */
+    padding: 0 15px;
+}
+
+.filter-group h4 {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+    cursor: pointer;
+}
+
+.filter-group input[type="checkbox"] {
+    margin-right: 8px;
+    /* Style checkboxes if needed, but default is usually fine */
+}
+
+.submit-filter-btn {
+    background-color: #ffffff; /* White background for submit button */
+    color: #2953e6; /* Blue text */
+    border: none;
+    padding: 8px 25px;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+    align-self: flex-end; /* Align to the bottom right of the flex container */
+    margin-top: auto; /* Push button to the bottom if content above is short */
+    margin-left: 20px; /* Space from last filter group */
+}
+
+/* --- Product Grid --- */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); /* 3 columns usually, adjust minmax for more/less */
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #fcfcfc;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.offer-tag {
+   
+    color: black;
+    padding: 3px 8px;
+    font-size: 0.8em;
+    border-radius: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.wishlist-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: #999;
+    padding: 0;
+}
+
+.wishlist-btn i {
+    transition: color 0.2s ease;
+}
+
+/* Dotted heart style */
+.wishlist-btn .fa-heart-dot {
+    position: relative;
+    color: #2953e6; /* Red color for filled heart */
+}
+.wishlist-btn .fa-heart-dot::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px; /* Size of the dot */
+    height: 4px; /* Size of the dot */
+    background-color: #ffffff; /* White dot */
+    border-radius: 50%;
+}
+
+
+.product-details {
+    padding: 15px;
+    text-align: center;
+    flex-grow: 1; /* Allows details section to grow and push actions to bottom */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product-image {
+    max-width: 150px; /* Control image size */
+    height: auto;
+    margin-bottom: 15px;
+    display: block;
+    object-fit: contain; /* Ensure image fits without cropping */
+}
+
+.product-price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: auto; /* Push actions to the bottom */
+}
+
+.cart-btn {
+    background: none;
+    border: 1px solid #e0e0e0;
+    color: #666;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-right: 10px;
+    transition: all 0.2s ease;
+}
+
+.cart-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.buy-now-btn {
+    background-color: #2953e6; /* Blue "Buy Now" button */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.2s ease;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.buy-now-btn:hover {
+    background-color: #1e3a9c;
+}
+
+.user-avatars {
+    display: flex;
+    margin-left: 15px; /* Space from Buy Now button */
+}
+
+.avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #ffffff; /* White border to make them stand out */
+    margin-left: -8px; /* Overlap avatars */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.avatar:first-child {
+    margin-left: 0; /* No negative margin for the first avatar */
+}
+
+/* --- Responsive Adjustments (Optional but Recommended) --- */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+    .product-listing-page {
+        padding: 0 15px;
+    }
+    .main-header {
+        flex-direction: column; /* Stack banners on smaller screens */
+    }
+    .banner-image-right {
+        padding-left: 0;
+        padding-top: 15px; /* Space when stacked */
+    }
+    .filter-dropdown {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .filter-group {
+        padding: 10px 0;
+        width: 100%;
+    }
+    .submit-filter-btn {
+        margin-left: 0;
+        margin-top: 20px;
+        align-self: center;
+        width: 80%; /* Make button wider */
+    }
+}
+
+/* Footer Styling */
+.footer {
+    background-color: #0b1464; /* Dark Blue Background */
+    padding-top: 50px;
+    padding-bottom: 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between; /* Distributes space between sections */
+    flex-wrap: wrap; /* Allows sections to wrap on smaller screens */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+.footer-section {
+    flex-basis: 18%; /* Set a base width for columns */
+    min-width: 150px; /* Minimum width to prevent crushing */
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* Logo and Brand Styling */
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-basis: 25%; /* Give more space to the logo section */
+    min-width: 200px;
+}
+
+.logo-image {
+    width: 150px; /* Size of the circular image */
+    height: 150px;
+    border-radius: 50%;
+    /* Replace with your actual background image or use an <img> tag */
+        margin-bottom: 10px;
+    /* This text is just a placeholder for the image tag in the HTML */
+    font-size: 0; 
+}
+
+.brand-name {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* --- Global Styles for Footer --- */
+.footer {
+    /* The primary background color is a vibrant blue */
+    background-color: #2953e6; 
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Main Content Container --- */
+.footer-content {
+    /* Use flexbox to lay out the sections in a single row */
+    display: flex;
+    /* Space between the columns */
+    justify-content: space-between; 
+    max-width: 1400px; /* Adjust as necessary to match width in a full page view */
+    margin: 0 auto;
+    /* Top and bottom padding for the main section */
+    padding: 60px 80px 40px 80px; 
+}
+
+/* --- Section Styling --- */
+.footer-section {
+    line-height: 1.8;
+    /* Adjust flex-basis to control the relative width of each column */
+}
+
+/* --- 1. Logo/Image Area --- */
+.logo-area {
+    /* Since the image is on the left, this section only contains the image and the 'Airnew' text */
+    flex-basis: 200px; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-image {
+    /* Simulating the round image shown in the photo */
+    width: 160px; 
+    height: 160px;
+    border-radius: 50%;
+    /* Placeholder background color/gradient to mimic the glowing earbuds */
+    background: radial-gradient(circle, #5b92ff, #001f5c); 
+    margin-bottom: 5px;
+    /* Text inside is a placeholder, so we hide it */
+    font-size: 0; 
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Slight border for definition */
+}
+
+.brand-name {
+    font-size: 1.1em;
+    font-weight: bold;
+    /* Position the 'Airnew' text correctly below the image */
+    margin-left: 20px; 
+}
+
+/* --- Link Columns (2, 3, 4) --- */
+.links-col-1, .links-col-2, .links-col-3 {
+    flex-basis: 15%; /* Equal width for the link columns */
+}
+
+/* Headings (Customer service, Company, Our Information) */
+.footer-section h4 {
+    font-size: 1.1em;
+    font-weight: 500; /* Regular weight, slightly less bold than default h4 */
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section li {
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.footer-section a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* --- 5. Contact Information Area --- */
+.contact-info {
+    flex-basis: 25%; /* Wider basis for the contact info */
+    text-align: right;
+    font-size: 1em;
+    line-height: 2.2; /* Increased line height to match image spacing */
+}
+
+.contact-info p {
+    margin: 0;
+}
+
+/* --- Social Icons --- */
+.social-icons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: flex-end; /* Align icons to the right */
+    align-items: center;
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    margin-left: 10px;
+    color: #2953e6; /* Icon color is the background color */
+    background-color: #ffffff; /* Circle background is white */
+}
+
+/* Special styling for WhatsApp icon (it has a white border in the image) */
+.whatsapp-icon {
+    background: none; /* No background color for the circle */
+    border: 2px solid #ffffff; /* White border */
+    color: #ffffff; /* Icon itself is white */
+}
+
+.whatsapp-icon i {
+    color: #ffffff;
+    font-size: 18px;
+}
+
+/* --- Footer Bottom (Copyright) Bar --- */
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Use a slightly different background or a border to separate the copyright bar */
+    padding: 15px 80px;
+    font-size: 0.85em;
+    /* Simulate the subtle dividing line seen in the image */
+    border-top: 1px solid rgba(255, 255, 255, 0.15); 
+}
+
+.footer-bottom p {
+    margin: 0 5px;
+    padding: 0;
+}
+
+.footer-bottom a {
+    text-decoration: none;
+    font-weight: bold; /* Terms & Privacy are slightly bolder */
+}

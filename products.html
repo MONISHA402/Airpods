@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+</head>
+<body>
+      <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="image/image 64.png" alt="Airnew Logo">
+      <h1>Airnew</h1>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" >Home</a></li>
+      <li><a href="products.html"class="active">Products</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="blog.html">Blogs</a></li>
+      <li><a href="contact.html">Contact us</a></li>
+      <li><a href="about.html" >About us</a></li>
+    </ul>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search">
+      <i class="fa fa-search"></i>
+    </div>
+    <div class="user-actions " id="userActions">
+        <img src="image/Photo by Clem Onojeghuo.png " alt="User Profile" class="profile" id="profile">
+        <a href="wishlist.html" class="icon-btn"><i class="fas fa-heart"></i></a>
+        <a href="buy.html" class="icon-btn"><i class="fas fa-shopping-cart"></i></a>
+        <a href="#" class="icon-btn" id="bell"><i class="fas fa-bell"></i></a>
+    </div>
+  </nav>
+  <!-- Profile Dropdown -->
+<div class="dropdown" id="profileDropdown">
+    <h3>My Accounts</h3>
+    <ul>
+        <a href="myacc.html" style="text-decoration: none;"><li>Personal Information</li></a>
+        <a href="orderconfirmation.html"  style="text-decoration: none;"><li>My order</li></a>
+        <a href="track.html"  style="text-decoration: none;"><li>Tracking order</li></a>
+        <a href="psw.html"  style="text-decoration: none;"><li>Password Manager</li></a>
+        <a href="logout.html"  style="text-decoration: none;"><li>Logout</li></a>
+    </ul>
+</div>
+<!-- NOTIFICATION BOX -->
+  <div class="notification-box" id="notificationBox">
+    <ul>
+      <li>🔥 Sale & Offer Notifications</li>
+      <li>🎧 Big Offer – Only 1 Day left with extra 30% OFF!</li>
+      <li>🔥 Hurry! Limited stock available.</li>
+    </ul>
+  </div>
+
+     <header class="main-header">
+        <div class="banner-image-left">
+            <img src="image/image 75.png" alt="Large earbud with tiny people">
+        </div>
+        <div class="banner-image-right">
+            <img src="image/image 76.png" alt="White earbuds with screen case" style="width: 650px; height: 410px;">
+        </div>
+    </header>
+
+    <main class="product-listing-page">
+        <section class="categories-section">
+            <h2 class="section-title">categories</h2>
+            </section>
+
+        <section class="filter-section">
+            <div class="filter-header">
+                <span class="filter-label">Filter section</span>
+                <i class="fas fa-chevron-down filter-arrow"></i>
+            </div>
+            <div class="filter-dropdown hidden">
+                <div class="filter-group">
+                    <h4>Product type</h4>
+                    <label><input type="checkbox" name="product-type" value="earband"> Earband</label>
+                    <label><input type="checkbox" name="product-type" value="wired-airped"> Wired airped</label>
+                    <label><input type="checkbox" name="product-type" value="wireless-airpod"> wireless airpod</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Price range</h4>
+                    <label><input type="checkbox" name="price-range" value="20-30"> $ 20 – $ 30</label>
+                    <label><input type="checkbox" name="price-range" value="30-40"> $ 30 – $ 40</label>
+                    <label><input type="checkbox" name="price-range" value="40-60"> $ 40 – $ 60</label>
+                </div>
+                <div class="filter-group">
+                    <h4>Choose brand</h4>
+                    <label><input type="checkbox" name="brand" value="airpod-3rd-generation-earband"> Air pod 3rd generation Earband</label>
+                    <label><input type="checkbox" name="brand" value="airpod-pro-max-wired-band"> Airpad Pro Max Wired Band</label>
+                    <label><input type="checkbox" name="brand" value="max-wireless-airpod"> Max wireless airpod</label>
+                </div>
+               <a href="headphone.html" style="text-decoration: none;"> <div class="submit-filter-btn">Submit</div></a>
+            </div>
+        </section>
+
+        <section class="product-grid">
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad 3rd Generation</p>
+                    <img src="image/image 77.png" alt="Airpad 3rd Generation" class="product-image">
+                    <p class="product-price">$43</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                         <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <a href="headphone.html" style="text-decoration: none;">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad Max</p>
+                    <img src="image/image 78.png" alt="Airpad Max" class="product-image">
+                    <p class="product-price">$35</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                        <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+                </a>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad Max Pro</p>
+                    <img src="image/image 79.png" alt="Airpad Max Pro" class="product-image">
+                    <p class="product-price">$50</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                         <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad 3rd Generation</p>
+                    <img src="image/image 80.png" alt="Airpad 3rd Generation Wired" class="product-image">
+                    <p class="product-price">$43</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                        <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad Max</p>
+                    <img src="image/image 82.png" alt="Airpad Max Wired" class="product-image">
+                    <p class="product-price">$35</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                         <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad Max Pro</p>
+                    <img src="image/image 83.png" alt="Airpad Max Pro Neckband" class="product-image">
+                    <p class="product-price">$50</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                         <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad 3rd Generation</p>
+                    <img src="image/image 84.png" alt="Airpad 3rd Generation Headphones" class="product-image">
+                    <p class="product-price">$43</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                         <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad Max</p>
+                    <img src="image/image 85.png" alt="Airpad Max Green" class="product-image">
+                    <p class="product-price">$35</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                         <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="card-header">
+                    <span class="offer-tag">25% big offer Coming Soon</span>
+                    <button class="wishlist-btn" aria-label="Add to wishlist"><i class="far fa-heart"></i></button>
+                </div>
+                <div class="product-details">
+                    <p class="product-name">Airpad Max Pro</p>
+                    <img src="image/image 86.png" alt="Airpad Max Pro Simple" class="product-image">
+                    <p class="product-price">$50</p>
+                    <div class="card-actions">
+                        <button class="cart-btn" aria-label="Add to cart"><i class="fas fa-shopping-cart"></i></button>
+                        <a href="buy.html" class="buy-now-btn">Buy Now</a>
+                         <img src="image/Group 30993.png" style="width: 100px; margin: 20px;">
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+<!-- footer -->
+   <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section logo-area">
+                <div ><img src="image/image 64.png" class="logo-image"> </div>
+                <div class="brand-name">Airnew</div>
+            </div>
+
+            <div class="footer-section links-col-1">
+                <h4>Customer service</h4>
+                <ul>
+                    <li><a href="#">My Account</a></li>
+                    <li><a href="#">Checkup</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Return</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section links-col-2">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#">policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section links-col-3">
+                <h4>Our Information</h4>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms & Condition</a></li>
+                    <li><a href="#">Customer Feed back</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact-info">
+                <p>Mobile: 123-456-789</p>
+                <p>Email: <a href="mailto:Email_Airnew@gmail.com">Email_Airnew@gmail.com</a></p>
+                <p>Address: 12, north city-001</p>
+                <div class="social-icons">
+                    <span class="social-icon whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </span>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 airnew. co. All rights rights reserved.</p>
+            <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+<script>
+    const profile = document.getElementById('profile');
+const dropdown = document.getElementById('profileDropdown');
+const bell = document.getElementById('bell');
+const notification = document.getElementById('notificationBox');
+
+// Toggle dropdown
+profile.addEventListener('click', () => {
+  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+  notification.style.display = 'none';
+});
+
+// Toggle notification box
+bell.addEventListener('click', () => {
+  notification.style.display = notification.style.display === 'block' ? 'none' : 'block';
+  dropdown.style.display = 'none';
+});
+
+// Hide both when clicking outside
+document.addEventListener('click', (e) => {
+  if (!profile.contains(e.target) && !dropdown.contains(e.target) &&
+      !bell.contains(e.target) && !notification.contains(e.target)) {
+    dropdown.style.display = 'none';
+    notification.style.display = 'none';
+  }
+});
+
+ document.addEventListener('DOMContentLoaded', () => {
+            // --- Filter Dropdown Toggle ---
+            const filterHeader = document.querySelector('.filter-header');
+            const filterDropdown = document.querySelector('.filter-dropdown');
+            const filterArrow = document.querySelector('.filter-arrow');
+
+            filterHeader.addEventListener('click', () => {
+                filterDropdown.classList.toggle('hidden');
+                filterArrow.classList.toggle('fa-chevron-down');
+                filterArrow.classList.toggle('fa-chevron-up');
+            });
+
+            // --- Wishlist Heart Icon Toggle ---
+            document.querySelectorAll('.wishlist-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const icon = button.querySelector('i');
+                    if (icon.classList.contains('far')) { // Currently empty heart
+                        icon.classList.remove('far');
+                        icon.classList.add('fas', 'fa-heart-dot'); // Add solid heart and custom dot class
+                    } else { // Currently dotted heart
+                        icon.classList.remove('fas', 'fa-heart-dot');
+                        icon.classList.add('far'); // Revert to empty heart
+                    }
+                });
+            });
+
+            // --- Buy Now Button (redirect to product detail page) ---
+            document.querySelectorAll('.buy-now-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    // Default behavior of <a> tag handles navigation
+                    // If you wanted to do something else (e.g., open a modal, add to cart via AJAX),
+                    // you would prevent default here: e.preventDefault();
+                    console.log(`Navigating to: ${button.href}`);
+                });
+            });
+
+            // --- Add to Cart Button (simple alert for now) ---
+            document.querySelectorAll('.cart-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    alert('Item added to cart!');
+                    // In a real application, you'd add this to a cart state/database
+                });
+            });
+        });
+</script>
+</body>
+</html>

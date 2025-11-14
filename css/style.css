@@ -1,0 +1,1063 @@
+ :root {
+    --primary-color: #388e3c; /* A deep green for TopFood */
+    --secondary-color: #fdd835; /* Yellow/Gold accent */
+    --text-dark: #333;
+    --text-light: #666;
+    --bg-light: #f9f9f9;
+    --border-light: #ddd;
+    --modal-bg-overlay: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
+    --modal-form-bg: #fff;
+    --social-google: #db4437;
+    --social-facebook: #3b5998;
+    --social-instagram: #e1306c;
+    --social-twitter: #1da1f2;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #fff;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 60px;
+  background: #eaf8fd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  /* --- CHANGE MADE HERE --- */
+  /* Remove position: sticky; and related properties to make it scroll normally */
+  /* position: sticky; */ 
+  /* top: 0; */
+  z-index: 100; /* Keeping z-index is fine, but it's not needed for a static element */
+}
+
+.card-container {
+    /* Used to position the card relative to the page */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 150px;
+    height: 250px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+.image-wrapper {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: white; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    margin-bottom: 20px;
+    
+    
+}
+
+.airpods-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* --- ANIMATION CODE --- */
+
+.airnew-text {
+    font-family: 'Brush Script MT', cursive; 
+    font-size: 2em; 
+    color: white; /* Initial color */
+    margin: 0;  
+    animation: blinkAndChangeColor 2s infinite alternate; 
+}
+
+/* Define the blinking and color-changing animation sequence */
+@keyframes blinkAndChangeColor {
+    0% {
+        opacity: 1;
+        color: white;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); /* Subtle white glow */
+    }
+    33% {
+        opacity: 0.5; /* Fade out */
+        color: #ff723b; /* Yellow color */
+        text-shadow: 0 0 8px #ffeb3b;
+    }
+    66% {
+        opacity: 1; /* Almost invisible */
+        color: white;
+        text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); 
+    }
+    100% {
+        opacity: 1; /* Fade back in */
+        color:  #1da1f2;
+        text-shadow: 0 0 5px #00e676;
+    }
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 500;
+  font-size: 1.2rem;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #007bff;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+/* --- Auth Buttons (Register) --- */
+.auth-buttons .register-btn {
+    background-color: var(--social-twitter);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: background-color 0.2s;
+    margin-right: 80px;
+    display: block;
+}
+
+.auth-buttons .register-btn:hover {
+    background-color:  #007bff;
+}
+/* Search */
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  padding: 6px 35px 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 14px;
+  margin: 20px;
+}
+
+.search-box i {
+  position: absolute;
+  right: 40px;
+  top: 28px;
+  color: #888;
+}
+/* --- User Actions (After Login) --- */
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.user-actions.hidden {
+    display: none;
+}
+
+.profile {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-color);
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.user-actions .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.9rem;
+    color: var(--text-dark);
+}
+
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: 90px;
+  right: 40px;
+  width: 250px;
+  background: #4CAF50;
+  border-radius: 10px;
+  display: none;
+  color: white;
+  padding: 10px 15px;
+}
+
+.dropdown h3 {
+  border-bottom: 1px solid white;
+  padding-bottom: 5px;
+}
+
+.dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dropdown ul li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+}
+
+.dropdown ul li:hover {
+  color: #000;
+  background: #fff;
+  border-radius: 5px;
+}
+
+/*  Modal (Register/Login & Success)  */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background: url('../image/Frame\ 427318987.png') no-repeat center / cover;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+}
+
+.modal.show {
+    display: flex; /* Show using flexbox for centering */
+}
+
+.modal-content {
+    background-color: var(--modal-form-bg);
+    margin: auto; /* For browsers that don't support align-items: center */
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 450px; /* Max width for the form */
+    position: relative;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-content.small-modal {
+    max-width: 350px; /* Smaller width for success dialog */
+    padding: 20px;
+}
+
+.close-button {
+    color: var(--text-light);
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--text-dark);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: #007bff;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: calc(100% - 20px);
+    padding: 12px 10px;
+    border: 1px solid #007bff;
+    border-radius: 5px;
+    font-size: 1em;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #407bc9;
+    box-shadow: 0 0 5px rgba(56, 142, 60, 0.3);
+}
+
+.login-btn {
+    width: 100%;
+    background-color: #1da1f2;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-btn:hover {
+    background: #007bff;
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 15px;
+    color: var(--text-light);
+    font-size: 0.9em;
+}
+
+.social-separator {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 30px 0;
+    color: var(--text-light);
+}
+
+.social-separator::before,
+.social-separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.social-separator:not(:empty)::before {
+    margin-right: .25em;
+}
+
+.social-separator:not(:empty)::after {
+    margin-left: .25em;
+}
+
+.social-login {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2em;
+    transition: transform 0.2s;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+}
+
+.social-icon.google { background-color: var(--social-google); }
+.social-icon.facebook { background-color: var(--social-facebook); }
+.social-icon.instagram { background-color: var(--social-instagram); }
+.social-icon.twitter { background-color: var(--social-twitter); }
+
+.signup-prompt {
+    font-size: 0.9em;
+    color: var(--text-light);
+}
+
+.signup-prompt .create-account-link {
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* --- Login Success Modal Specifics --- */
+#successModal .modal-content {
+    text-align: center;
+    background: url('../image/Frame\ 427318987.png') no-repeat center / cover;
+    width: 250px;
+}   
+
+#successModal p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.ok-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.ok-button:hover {
+    background: #007bff;
+}
+/* Notification Box */
+.notification-box {
+  position: absolute;
+  top: 90px;
+  right: 90px;
+  width: 450px;
+  background: #007bff;
+  border-radius: 15px;
+  color: white;
+  padding: 20px;
+  display: none;
+}
+
+.notification-box h3 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.notification-box ul {
+  list-style-type: disc;
+  margin-left: 25px;
+}
+
+.notification-box li {
+  margin: 10px 0;
+}
+/* Header Banner */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 80px;
+  background: #fff;
+ 
+}
+
+.hero-text {
+  max-width: 50%;
+  
+}
+
+.hero-text h2 {
+  color: #007bff;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+.hero-buttons .button {
+  background: #007bff;
+  width: 100px;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-right: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.hero-buttons .button:hover {
+  opacity: 0.9;
+}
+
+.hero img {
+  width: 550px;
+  border-radius: 10px;
+}
+.circle{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border:3px solid #000;
+    position: relative;
+    margin-left: 550px;
+    margin-top: -70px;
+}
+.dot{
+    position: absolute;
+    margin-left: 20px;
+    margin-top: 15px;
+}
+.enquiry{
+    margin-top: -30px;
+    margin-left: 180px;
+    border-bottom: 3px solid black; 
+    width: 50px;
+    color: #000;
+}
+
+/* --- Why Choose Us Section (Grid) --- */
+.choose-us {
+    text-align: center;
+    padding: 40px 5%;
+    background-color: #d2e1f183;
+}
+
+.choose-us h2 {
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.choose-us-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap; /* Allows wrapping on smaller screens */
+}
+
+.feature-item {
+    flex-basis: 22%; /* Approx 4 items per row */
+    text-align: center;
+    
+}
+.feature-img{
+    width: 300px;
+    height: 250px;
+}
+/* --- Product Grid --- */
+.product-grid {
+    background-color: #d2e1f183;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); /* 3 columns usually, adjust minmax for more/less */
+    gap: 60px;
+    padding: 50px;
+    justify-content: center;
+    align-items: center;
+      
+    
+}
+
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #fcfcfc;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.offer-tag {
+   
+    color: black;
+    padding: 3px 8px;
+    font-size: 0.8em;
+    border-radius: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.wishlist-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2em;
+    color: #999;
+    padding: 0;
+}
+
+.wishlist-btn i {
+    transition: color 0.2s ease;
+}
+
+/* Dotted heart style */
+.wishlist-btn .fa-heart-dot {
+    position: relative;
+    color: #2953e6; /* Red color for filled heart */
+}
+.wishlist-btn .fa-heart-dot::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px; /* Size of the dot */
+    height: 4px; /* Size of the dot */
+    background-color: #ffffff; /* White dot */
+    border-radius: 50%;
+}
+
+
+.product-details {
+    padding: 15px;
+    text-align: center;
+    flex-grow: 1; /* Allows details section to grow and push actions to bottom */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product-image {
+    max-width: 150px; /* Control image size */
+    height: auto;
+    margin-bottom: 15px;
+    display: block;
+    object-fit: contain; /* Ensure image fits without cropping */
+}
+
+.product-price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 20px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: auto; /* Push actions to the bottom */
+}
+
+.cart-btn {
+    background: none;
+    border: 1px solid #e0e0e0;
+    color: #666;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-right: 10px;
+    transition: all 0.2s ease;
+}
+
+.cart-btn:hover {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.buy-now-btn {
+    background-color: #2953e6; /* Blue "Buy Now" button */
+    color: #ffffff;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.2s ease;
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+.buy-now-btn:hover {
+    background-color: #1e3a9c;
+}
+
+.user-avatars {
+    display: flex;
+    margin-left: 15px; /* Space from Buy Now button */
+}
+
+.avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #ffffff; /* White border to make them stand out */
+    margin-left: -8px; /* Overlap avatars */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.avatar:first-child {
+    margin-left: 0; /* No negative margin for the first avatar */
+}
+
+.page-container {
+    margin-left: 120px;
+    width: 100%;
+    max-width: 1200px; /* Constrains the width of the content */
+    background-color: #fff;
+    padding: 30px;
+}
+
+/* --- Offer Section Styles --- */
+.offer-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.offer-section h1 {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.big-offer {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #008000; /* Green color for the offer text */
+    margin-bottom: 25px;
+}
+
+.description {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #555;
+    margin: 0 auto;
+    max-width: 90%; /* Keeps the paragraph narrow for better readability */
+}
+
+.separator {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 30px 0;
+}
+
+
+/* --- FAQ / Accordion Styles --- */
+
+.faq-container {
+    padding: 0 10px; /* Slight padding to push the box away from edges */
+   
+}
+
+.accordion-box {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #fafafa; /* Very light gray background for the box */
+    padding: 15px 25px;
+}
+
+.faq-item {
+    padding: 15px 0;
+    margin: 0;
+}
+
+/* Hides the default browser triangle/arrow for the details tag */
+.faq-item > summary {
+    list-style: none;
+}
+.faq-item > summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #333;
+    cursor: pointer;
+    padding: 5px 0;
+    text-align: center;
+}
+
+.dropdown-icon {
+    /* Creates the downward arrow icon using CSS */
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #333; /* Downward arrow */
+    margin-left: 10px;
+    transition: transform 0.2s ease;
+}
+
+/* Rotates the arrow when the accordion is open */
+.faq-item[open] .dropdown-icon {
+    transform: rotate(180deg);
+    border-top: none;
+    border-bottom: 5px solid #333; /* Upward arrow */
+}
+
+.faq-answer {
+    padding-top: 10px;
+    font-size: 1.4rem;
+    color: #666;
+    line-height: 1.5;
+    /* Basic animation for smooth reveal (optional) */
+    animation: fadeIn 0.3s ease-in-out; 
+}
+
+.faq-separator {
+    border: none;
+    border-top: 1px solid #ccc; /* Matches the line in the image */
+    margin: 0; /* Remove default margin */
+}
+
+/* Ensure separators don't appear before the first or after the last visible item */
+.faq-item:first-of-type .faq-separator,
+.faq-item:last-of-type .faq-separator {
+    display: none;
+}
+.faq-item:first-of-type {
+    padding-top: 0;
+}
+.faq-item:last-of-type {
+    padding-bottom: 0;
+}
+
+/* Optional: Fade in animation for the content */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 500px) {
+    .page-container {
+        padding: 20px 10px;
+    }
+    .accordion-box {
+        padding: 10px 15px;
+    }
+    .offer-section h1 {
+        font-size: 20px;
+    }
+    .big-offer {
+        font-size: 16px;
+    }
+}
+/* Footer Styling */
+.footer {
+    background-color: #0b1464; /* Dark Blue Background */
+    padding-top: 50px;
+    padding-bottom: 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between; /* Distributes space between sections */
+    flex-wrap: wrap; /* Allows sections to wrap on smaller screens */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
+
+.footer-section {
+    flex-basis: 18%; /* Set a base width for columns */
+    min-width: 150px; /* Minimum width to prevent crushing */
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* Logo and Brand Styling */
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex-basis: 25%; /* Give more space to the logo section */
+    min-width: 200px;
+}
+
+.logo-image {
+    width: 150px; /* Size of the circular image */
+    height: 150px;
+    border-radius: 50%;
+    /* Replace with your actual background image or use an <img> tag */
+        margin-bottom: 10px;
+    /* This text is just a placeholder for the image tag in the HTML */
+    font-size: 0; 
+}
+
+.brand-name {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* --- Global Styles for Footer --- */
+.footer {
+    /* The primary background color is a vibrant blue */
+    background-color: #2953e6; 
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Main Content Container --- */
+.footer-content {
+    /* Use flexbox to lay out the sections in a single row */
+    display: flex;
+    /* Space between the columns */
+    justify-content: space-between; 
+    max-width: 1400px; /* Adjust as necessary to match width in a full page view */
+    margin: 0 auto;
+    /* Top and bottom padding for the main section */
+    padding: 60px 80px 40px 80px; 
+}
+
+/* --- Section Styling --- */
+.footer-section {
+    line-height: 1.8;
+    /* Adjust flex-basis to control the relative width of each column */
+}
+
+/* --- 1. Logo/Image Area --- */
+.logo-area {
+    /* Since the image is on the left, this section only contains the image and the 'Airnew' text */
+    flex-basis: 200px; 
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-image {
+    /* Simulating the round image shown in the photo */
+    width: 160px; 
+    height: 160px;
+    border-radius: 50%;
+    /* Placeholder background color/gradient to mimic the glowing earbuds */
+    background: radial-gradient(circle, #5b92ff, #001f5c); 
+    margin-bottom: 5px;
+    /* Text inside is a placeholder, so we hide it */
+    font-size: 0; 
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Slight border for definition */
+}
+
+.brand-name {
+    font-size: 1.1em;
+    font-weight: bold;
+    /* Position the 'Airnew' text correctly below the image */
+    margin-left: 20px; 
+}
+
+/* --- Link Columns (2, 3, 4) --- */
+.links-col-1, .links-col-2, .links-col-3 {
+    flex-basis: 15%; /* Equal width for the link columns */
+}
+
+/* Headings (Customer service, Company, Our Information) */
+.footer-section h4 {
+    font-size: 1.1em;
+    font-weight: 500; /* Regular weight, slightly less bold than default h4 */
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-section li {
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.footer-section a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* --- 5. Contact Information Area --- */
+.contact-info {
+    flex-basis: 25%; /* Wider basis for the contact info */
+    text-align: right;
+    font-size: 1em;
+    line-height: 2.2; /* Increased line height to match image spacing */
+}
+
+.contact-info p {
+    margin: 0;
+}
+
+/* --- Social Icons --- */
+.social-icons {
+    margin-top: 35px;
+    display: flex;
+    justify-content: flex-end; /* Align icons to the right */
+    align-items: center;
+}
+
+.social-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    margin-left: 10px;
+    color: #2953e6; /* Icon color is the background color */
+    background-color: #ffffff; /* Circle background is white */
+}
+
+/* Special styling for WhatsApp icon (it has a white border in the image) */
+.whatsapp-icon {
+    background: none; /* No background color for the circle */
+    border: 2px solid #ffffff; /* White border */
+    color: #ffffff; /* Icon itself is white */
+}
+
+.whatsapp-icon i {
+    color: #ffffff;
+    font-size: 18px;
+}
+
+/* --- Footer Bottom (Copyright) Bar --- */
+.footer-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Use a slightly different background or a border to separate the copyright bar */
+    padding: 15px 80px;
+    font-size: 0.85em;
+    /* Simulate the subtle dividing line seen in the image */
+    border-top: 1px solid rgba(255, 255, 255, 0.15); 
+}
+
+.footer-bottom p {
+    margin: 0 5px;
+    padding: 0;
+}
+
+.footer-bottom a {
+    text-decoration: none;
+    font-weight: bold; /* Terms & Privacy are slightly bolder */
+}
